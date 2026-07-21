@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>商业成事基因测评｜看见你的事业正在如何运转</title>
+  <style>
+    :root {
+      --ink: #18352f;
+      --ink-2: #31524a;
+      --muted: #687c76;
+      --paper: #f7f3ea;
+      --paper-2: #efe8db;
+      --white: #fffdf8;
+      --line: rgba(24, 53, 47, .14);
+      --green: #285e50;
+      --green-2: #5f8a75;
+      --sage: #b8c8b8;
+      --gold: #b8914f;
+      --gold-soft: #e9d7ac;
+      --rose: #a66050;
+      --rose-soft: #f0d8d0;
+      --shadow: 0 20px 55px rgba(38, 55, 47, .10);
+      --radius: 26px;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+      --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 3%, rgba(184,145,79,.12), transparent 25rem),
+        radial-gradient(circle at 95% 16%, rgba(95,138,117,.11), transparent 30rem),
+        var(--paper);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.9;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .progress {
+      position: fixed;
+      z-index: 30;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), #d5b66f, var(--green-2));
+      box-shadow: 0 1px 8px rgba(184,145,79,.35);
+    }
+
+    .side-nav {
+      position: fixed;
+      z-index: 20;
+      left: max(22px, calc((100vw - 1240px) / 2));
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .side-nav a {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--muted);
+      background: rgba(255,253,248,.78);
+      backdrop-filter: blur(12px);
+      text-decoration: none;
+      font-size: 11px;
+      transition: .25s ease;
+    }
+
+    .side-nav a:hover,
+    .side-nav a.active {
+      color: var(--white);
+      background: var(--green);
+      border-color: var(--green);
+      transform: scale(1.08);
+    }
+
+    .page-shell {
+      width: min(920px, calc(100% - 36px));
+      margin: 34px auto 90px;
+    }
+
+    .cover {
+      position: relative;
+      min-height: 260px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 52px 58px;
+      border: 1px solid rgba(24,53,47,.10);
+      border-radius: 28px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(184,145,79,.10), transparent 190px),
+        linear-gradient(145deg, #fbf8f1, #f2ecdf);
+      box-shadow: 0 14px 42px rgba(38,55,47,.07);
+    }
+
+    .cover-main { position: relative; z-index: 2; }
+
+    .cover-map {
+      position: absolute;
+      z-index: 1;
+      right: -8px;
+      bottom: -12px;
+      width: 48%;
+      height: auto;
+      opacity: .95;
+      pointer-events: none;
+    }
+
+    .map-path {
+      fill: none;
+      stroke: rgba(40,94,80,.34);
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .map-path-soft { stroke: rgba(40,94,80,.15); }
+    .map-node { fill: #f8f4ea; stroke: var(--green-2); stroke-width: 1.4; }
+    .map-node-focus { fill: #c37454; stroke: #fff8ed; stroke-width: 3; }
+    .map-node-small { fill: var(--gold); stroke: #f8f4ea; stroke-width: 2; }
+
+    .cover h1 {
+      max-width: 640px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.25;
+      letter-spacing: .025em;
+      font-weight: 700;
+    }
+
+    .cover-subtitle {
+      max-width: 600px;
+      margin: 13px 0 0;
+      color: var(--ink-2);
+      font-size: 17px;
+      line-height: 1.6;
+      letter-spacing: .04em;
+    }
+
+    .report-intro {
+      margin: 26px 0 54px;
+      padding: 30px 36px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,253,248,.66);
+      color: var(--ink-2);
+    }
+
+    .section {
+      position: relative;
+      margin: 0 0 36px;
+      padding: 54px 56px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,253,248,.88);
+      box-shadow: 0 15px 42px rgba(38,55,47,.065);
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .section-number::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .section h2 {
+      margin: 0 0 30px;
+      font-family: var(--serif);
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.35;
+      letter-spacing: .025em;
+    }
+
+    .section p { margin: 0 0 1.22em; }
+    .section p:last-child { margin-bottom: 0; }
+
+    .lead-quote {
+      position: relative;
+      margin: 4px 0 34px;
+      padding: 24px 28px 24px 32px;
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(90deg, rgba(233,215,172,.22), transparent);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.75;
+      font-weight: 600;
+    }
+
+    .profile-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0 0 34px;
+    }
+
+    .profile-chip {
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+    }
+
+    .profile-chip span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .profile-chip strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 28px;
+      align-items: center;
+      margin: 0 0 32px;
+    }
+
+    .radar-wrap {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at center, rgba(184,145,79,.10), transparent 60%),
+        #f6f1e7;
+    }
+
+    #radar { width: 100%; max-width: 390px; overflow: visible; }
+    .radar-grid { fill: none; stroke: rgba(24,53,47,.13); stroke-width: 1; }
+    .radar-axis { stroke: rgba(24,53,47,.12); stroke-width: 1; }
+    .radar-shape { fill: rgba(40,94,80,.24); stroke: var(--green); stroke-width: 2.5; }
+    .radar-dot { fill: var(--gold); stroke: var(--white); stroke-width: 2; }
+    .radar-label { fill: var(--ink-2); font-family: var(--sans); font-size: 11px; font-weight: 600; }
+
+    .scores { display: grid; gap: 14px; }
+    .score-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 44px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .score-label { color: var(--ink-2); font-size: 13px; }
+    .score-track { height: 8px; border-radius: 99px; background: #e6e0d5; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green-2), var(--gold)); }
+    .score-value { text-align: right; color: var(--ink); font-size: 13px; font-weight: 700; }
+
+    .dimension-stack { display: grid; gap: 18px; }
+    .dimension-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--white);
+    }
+
+    .dimension-head {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 20px 22px;
+      background: #f4efe5;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dimension-index {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dimension-title strong { display: block; font-family: var(--serif); font-size: 19px; }
+    .dimension-title span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+
+    .band {
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .band.low { color: #814538; background: var(--rose-soft); }
+    .band.mid { color: #755d2f; background: #eee1bf; }
+    .band.good { color: #315e4f; background: #dbe7da; }
+    .band.high { color: #fff; background: var(--green); }
+
+    .dimension-body { padding: 24px 24px 26px; }
+    .dimension-block + .dimension-block {
+      margin-top: 19px;
+      padding-top: 19px;
+      border-top: 1px solid rgba(24,53,47,.09);
+    }
+    .dimension-block h4 {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .dimension-block p { margin: 0; }
+    .dimension-traits {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .dimension-traits li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .dimension-traits li::before {
+      content: "";
+      position: absolute;
+      top: .75em;
+      left: 1px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .dimension-traits strong { color: var(--ink); }
+
+    .feature-panel {
+      margin: 0 0 26px;
+      padding: 25px 28px;
+      border-radius: 19px;
+      background: linear-gradient(135deg, rgba(40,94,80,.97), rgba(64,112,93,.94));
+      color: #f8f4e9;
+    }
+
+    .feature-panel.rose {
+      background: linear-gradient(135deg, #8d4c40, #a96857);
+    }
+
+    .feature-panel .mini-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+
+    .feature-panel strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1.55;
+    }
+
+    .sfm {
+      display: grid;
+      gap: 10px;
+      margin: 26px 0 30px;
+    }
+
+    .sfm-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #f3eee4;
+    }
+
+    .sfm-row:nth-child(2) { margin-left: 18px; }
+    .sfm-row:nth-child(3) { margin-left: 36px; }
+    .sfm-row span { color: var(--gold); font-size: 12px; font-weight: 700; }
+    .sfm-row strong { font-size: 14px; font-weight: 600; }
+
+    .circle-map {
+      position: relative;
+      min-height: 300px;
+      margin: 30px 0 34px;
+      display: grid;
+      place-items: center;
+    }
+
+    .circle-core {
+      position: absolute;
+      z-index: 3;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      padding: 15px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 12px 28px rgba(40,94,80,.25);
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border: 1px dashed rgba(40,94,80,.28);
+      border-radius: 50%;
+    }
+
+    .orbit-node {
+      position: absolute;
+      z-index: 4;
+      width: 92px;
+      min-height: 54px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--white);
+      box-shadow: 0 8px 22px rgba(38,55,47,.08);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .node-1 { transform: translate(0,-132px); }
+    .node-2 { transform: translate(142px,0); }
+    .node-3 { transform: translate(0,132px); }
+    .node-4 { transform: translate(-142px,0); }
+
+    .priority-list { display: grid; gap: 18px; margin: 28px 0; }
+    .priority-card {
+      display: block;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--white);
+    }
+
+    .priority-rank {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 13px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      color: var(--green);
+      background: rgba(40,94,80,.10);
+    }
+
+    .priority-rank span { font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .priority-card:nth-child(2) .priority-rank { color: #765b2d; background: rgba(184,145,79,.15); }
+    .priority-card:nth-child(3) .priority-rank { color: #52685d; background: rgba(184,200,184,.28); }
+    .priority-content h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 22px; }
+    .priority-content p:last-child { margin-bottom: 0; }
+
+    .synthesis {
+      margin: 30px 0;
+      padding: 28px 30px;
+      border-radius: 20px;
+      color: var(--ink);
+      background: linear-gradient(120deg, rgba(233,215,172,.42), rgba(184,200,184,.32));
+    }
+
+    .synthesis h3,
+    .course h3 { margin: 0 0 14px; font-family: var(--serif); font-size: 24px; }
+
+    .course {
+      position: relative;
+      overflow: hidden;
+      margin-top: 34px;
+      padding: 36px;
+      border-radius: 24px;
+      color: #f8f4e9;
+      background: linear-gradient(145deg, #173d34, #295f4f);
+    }
+
+    .course::after {
+      content: "07";
+      position: absolute;
+      right: -10px;
+      bottom: -70px;
+      color: rgba(255,255,255,.055);
+      font-family: var(--serif);
+      font-size: 210px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .course > * { position: relative; z-index: 2; }
+    .course-kicker { color: var(--gold-soft); font-size: 11px; font-weight: 700; letter-spacing: .17em; }
+    .course h3 { color: #fff; font-size: 29px; }
+    .course p { color: rgba(248,244,233,.84); }
+
+    .course ul {
+      margin: 22px 0 25px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .course li {
+      position: relative;
+      padding: 15px 16px 15px 43px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,.055);
+      color: rgba(255,255,255,.9);
+    }
+
+    .course li::before {
+      content: "✓";
+      position: absolute;
+      left: 16px;
+      top: 15px;
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    .endmark {
+      padding: 45px 18px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .endmark::before {
+      content: "";
+      display: block;
+      width: 46px;
+      height: 1px;
+      margin: 0 auto 18px;
+      background: var(--gold);
+    }
+
+    .print-button {
+      position: fixed;
+      z-index: 20;
+      right: 24px;
+      bottom: 24px;
+      border: 0;
+      border-radius: 99px;
+      padding: 13px 18px;
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 10px 28px rgba(40,94,80,.25);
+      cursor: pointer;
+    }
+
+    /* Mobile-first report canvas: the delivered report is designed as a phone page,
+       even when it is opened on a desktop. */
+    body {
+      font-size: 15px;
+      line-height: 1.82;
+    }
+
+    .side-nav { display: none; }
+
+    .page-shell {
+      width: min(100%, 430px);
+      margin: 0 auto 64px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 0 0 1px rgba(24,53,47,.06), 0 24px 80px rgba(24,53,47,.12);
+    }
+
+    .cover {
+      min-height: 184px;
+      height: 184px;
+      align-items: flex-start;
+      padding: 30px 22px 26px 24px;
+      border-width: 0 0 1px;
+      border-radius: 0 0 20px 20px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(184,145,79,.08), transparent 150px),
+        linear-gradient(145deg, #fbf8f1, #f2ecdf);
+      box-shadow: none;
+    }
+
+    .cover::before { display: none; }
+
+    .cover h1 {
+      max-width: 342px;
+      margin-top: 9px;
+      font-size: clamp(28px, 7.6vw, 32px);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: .01em;
+    }
+
+    .cover-subtitle {
+      max-width: 290px;
+      margin: 0;
+      color: rgba(49,82,74,.78);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: .035em;
+    }
+
+    .cover-map {
+      display: block;
+      width: 50%;
+      right: -8px;
+      bottom: -24px;
+      opacity: .72;
+    }
+
+    .report-intro { display: none; }
+
+    .section {
+      margin: 14px 10px 0;
+      padding: 34px 18px 36px;
+      border-radius: 22px;
+      box-shadow: 0 9px 28px rgba(38,55,47,.05);
+    }
+
+    #m01 {
+      margin: 0;
+      padding: 28px 22px 38px;
+      border-width: 1px 0 0;
+      border-radius: 0 0 22px 22px;
+      background: #fffdf8;
+      box-shadow: 0 12px 28px rgba(38,55,47,.045);
+    }
+
+    #m01 .section-number { margin-bottom: 6px; }
+    #m01 h2 { margin-bottom: 18px; font-size: 23px; }
+
+    #m01 .lead-quote {
+      margin-bottom: 24px;
+      padding: 16px 16px 16px 18px;
+      border-left-width: 3px;
+      border-radius: 0 12px 12px 0;
+      background: #f4eee2;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .section-number {
+      margin-bottom: 8px;
+      font-size: 10px;
+      letter-spacing: .18em;
+    }
+
+    .section-number::before { width: 20px; }
+
+    .section h2 {
+      margin-bottom: 24px;
+      font-size: 28px;
+      line-height: 1.35;
+    }
+
+    .section p { margin-bottom: 1.12em; }
+
+    .lead-quote {
+      margin: 2px 0 26px;
+      padding: 18px 16px 18px 20px;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .profile-strip {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .profile-chip {
+      padding: 14px;
+      border-radius: 14px;
+    }
+
+    .profile-chip:last-child { grid-column: 1 / -1; }
+    .profile-chip strong { font-size: 14px; }
+
+    .overview-grid {
+      display: block;
+      margin: 0;
+    }
+
+    .radar-wrap {
+      min-height: 0;
+      display: block;
+      padding: 10px 0 14px;
+      border: 1px solid rgba(24,53,47,.07);
+      border-radius: 18px;
+      background: #f8f4ec;
+    }
+
+    #radar {
+      width: 100%;
+      max-width: none;
+      display: block;
+    }
+
+    .radar-band-1 { fill: rgba(166,96,80,.13); }
+    .radar-band-2 { fill: rgba(184,145,79,.15); }
+    .radar-band-3 { fill: rgba(95,138,117,.14); }
+    .radar-band-4 { fill: rgba(40,94,80,.13); }
+    .radar-threshold { fill: none; stroke: rgba(24,53,47,.18); stroke-width: .8; }
+    .radar-grid { stroke: rgba(24,53,47,.08); }
+    .radar-axis { stroke: rgba(24,53,47,.13); }
+    .radar-shape { fill: rgba(24,53,47,.22); stroke-width: 2.2; }
+    .radar-dot { r: 4.5; }
+    .radar-label { font-size: 11px; font-weight: 700; }
+    .radar-result { font-family: var(--sans); font-size: 9px; font-weight: 600; }
+
+    .band-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 10px;
+      margin: 8px 12px 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .band-legend span { display: flex; align-items: center; gap: 6px; }
+    .band-legend i { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; }
+    .legend-low { background: rgba(166,96,80,.65); }
+    .legend-mid { background: rgba(184,145,79,.72); }
+    .legend-good { background: rgba(95,138,117,.70); }
+    .legend-high { background: rgba(40,94,80,.78); }
+
+    .scores { display: none; }
+
+    .dimension-stack { gap: 12px; margin-top: 18px; }
+    .dimension-card { border-radius: 17px; }
+    .dimension-head {
+      grid-template-columns: 38px minmax(0,1fr) auto;
+      gap: 10px;
+      padding: 16px 14px;
+      cursor: default;
+    }
+    .dimension-index { width: 36px; height: 36px; font-size: 11px; }
+    .dimension-title strong { font-size: 17px; }
+    .dimension-title span { font-size: 11px; }
+    .band { padding: 5px 8px; font-size: 10px; }
+    .dimension-body { padding: 18px 16px 20px; }
+    .dimension-block + .dimension-block { margin-top: 16px; padding-top: 16px; }
+    .dimension-block h4 { margin-bottom: 7px; font-size: 13px; }
+    .dimension-traits { gap: 7px; }
+
+    .feature-panel {
+      padding: 21px 18px;
+      border-radius: 17px;
+    }
+    .feature-panel strong { font-size: 21px; line-height: 1.55; }
+
+    .sfm { margin: 22px 0 26px; }
+    .sfm-row {
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      padding: 13px 13px;
+    }
+    .sfm-row:nth-child(2), .sfm-row:nth-child(3) { margin-left: 0; }
+    .sfm-row span { font-size: 11px; }
+    .sfm-row strong { font-size: 13px; }
+
+    .circle-map {
+      min-height: 270px;
+      margin: 20px 0 28px;
+      transform: scale(.88);
+    }
+
+    .priority-list { gap: 12px; margin: 24px 0; }
+    .priority-card {
+      padding: 18px 15px;
+      border-radius: 17px;
+    }
+    .priority-rank { width: auto; padding: 5px 10px; border-radius: 99px; }
+    .priority-rank span { font-size: 10px; }
+    .priority-content h3 { margin-bottom: 9px; font-size: 20px; }
+
+    .synthesis { margin: 24px 0; padding: 21px 18px; border-radius: 17px; }
+    .synthesis h3, .course h3 { font-size: 21px; }
+
+    .course { margin-top: 26px; padding: 27px 18px; border-radius: 19px; }
+    .course h3 { font-size: 24px; line-height: 1.45; }
+    .course li { padding: 13px 12px 13px 38px; }
+    .course li::before { left: 14px; top: 13px; }
+
+    .endmark {
+      padding: 38px 18px 30px;
+      font-size: 11px;
+      letter-spacing: .05em;
+    }
+
+    .print-button { display: none; }
+
+    @media (max-width: 360px) {
+      .section { margin-left: 6px; margin-right: 6px; padding-left: 15px; padding-right: 15px; }
+      .dimension-head { grid-template-columns: 34px minmax(0,1fr); }
+      .dimension-head .band { grid-column: 2; justify-self: start; }
+      .priority-rank { width: auto; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff; font-size: 10.5pt; }
+      .page-shell { width: 100%; margin: 0; }
+      .progress, .side-nav, .print-button { display: none !important; }
+      .cover { min-height: 36mm; height: 36mm; border-radius: 0; box-shadow: none; page-break-after: avoid; }
+      .report-intro { page-break-after: always; }
+      .section { margin-bottom: 10mm; padding: 12mm; border-radius: 4mm; box-shadow: none; break-inside: auto; }
+      .dimension-card, .priority-card, .feature-panel, .course, .synthesis { break-inside: avoid; }
+      .section h2, .dimension-head, .priority-content h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <nav class="side-nav" aria-label="报告目录">
+    <a href="#m01">01</a><a href="#m02">02</a><a href="#m03">03</a>
+    <a href="#m04">04</a><a href="#m05">05</a><a href="#m06">06</a><a href="#m07">07</a>
+  </nav>
+
+  <button class="print-button" onclick="window.print()">打印 / 保存PDF</button>
+
+  <main class="page-shell">
+    <header class="cover">
+      <div class="cover-main">
+        <p class="cover-subtitle">看见你的事业正在如何运转</p>
+        <h1>商业成事基因测评</h1>
+      </div>
+      <svg class="cover-map" viewBox="0 0 240 180" aria-hidden="true">
+        <path class="map-path map-path-soft" d="M14 150 C54 132 54 93 92 83 S148 98 174 58 S213 31 238 24" />
+        <path class="map-path" d="M30 172 C48 133 79 143 94 112 S120 66 151 82 S190 104 221 65" />
+        <path class="map-path map-path-soft" d="M90 112 C120 121 139 134 167 130 S207 111 233 126" />
+        <circle class="map-node" cx="30" cy="172" r="5" />
+        <circle class="map-node-small" cx="94" cy="112" r="5" />
+        <circle class="map-node" cx="151" cy="82" r="6" />
+        <circle class="map-node-focus" cx="221" cy="65" r="7" />
+        <circle class="map-node" cx="167" cy="130" r="4.5" />
+        <circle class="map-node-small" cx="233" cy="126" r="4" />
+      </svg>
+    </header>
+
+    <section class="section" id="m01">
+      <div class="section-number">01</div>
+      <h2>当前商业运行模式</h2>
+      <blockquote class="lead-quote">你已经靠把一件件事情做好，让事业走到了今天；下一阶段，需要看清哪些事情值得继续投入。</blockquote>
+      <p>你很擅长处理具体问题。只要目标明确、事情摆在面前，你通常知道从哪里着手，也有办法把它做完。过去，正是这种能力让你抓住机会、回应客户，并在一次次解决问题的过程中把事业做了起来。</p>
+      <p>可是，真正让你为难的，是没有明确答案的时候。几个机会同时出现，不同的人又有不同期待，你可能一时分不清哪件事更值得投入。这时，先做点什么往往比停下来想更容易；因为事情一旦开始运转，你就会重新获得把握，那些暂时想不清的问题也就被放到了后面。</p>
+      <p>不过，这种习惯既帮助过你，也会给你带来消耗。做事让你积累经验，也让你确认自己有能力应对变化；可当事情越来越多，你会发现，能把一件事做好，并不等于应该把时间和精力放在这件事上。你需要面对的问题，开始从“怎样做好”变成“关键时刻如何做选择”。</p>
+      <p>也正因为经营者迟早要面对这些取舍，罗伯特·迪尔茨才会把愿景、使命和雄心放在事业框架的重要位置。它们分别回答：为什么做、为谁创造价值，以及现阶段要把力量放在哪里。</p>
+      <p>继续往下看，你会更清楚：哪些能力一直在帮助你，哪个部分又让你在相似的问题上反复为难。</p>
+    </section>
+
+    <section class="section" id="m02">
+      <div class="section-number">02</div>
+      <h2>六维商业智慧总览</h2>
+      <div class="overview-grid">
+        <div class="radar-wrap">
+          <svg id="radar" viewBox="0 0 400 430" role="img" aria-label="六维商业智慧雷达图，标注各维度得分与所在区间"></svg>
+          <div class="band-legend" aria-label="得分区间图例">
+            <span><i class="legend-low"></i>20–49分 明显受限</span>
+            <span><i class="legend-mid"></i>50–69分 尚不稳定</span>
+            <span><i class="legend-good"></i>70–83分 基本成型</span>
+            <span><i class="legend-high"></i>84–100分 显著优势</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dimension-stack">
+        <article class="dimension-card">
+          <div class="dimension-head"><span class="dimension-index">01</span><div class="dimension-title"><strong>稳定状态</strong><span>48分</span></div><span class="band low">明显受限</span></div>
+          <div class="dimension-body">
+            <div class="dimension-block"><h4>维度含义</h4><p>衡量的是：压力来临时，你能否觉察自身反应、继续接收信息、承受波动，并作出相对理性的决定。</p></div>
+            <div class="dimension-block"><h4>高分与低分特征</h4><ul class="dimension-traits"><li><strong>高分：</strong>更常表现出COACH状态中的临在、开放与承受力。</li><li><strong>低分：</strong>更容易出现CRASH状态中的焦虑、防御和封闭，处理问题也更容易受压力影响。</li></ul></div>
+            <div class="dimension-block"><h4>你的结果</h4><p>你的得分落在“明显受限”区间。压力来临时，你容易先被焦虑、急迫或防御带走，很难同时看见完整信息。你可能立刻作出反应，也可能反复确认、迟迟无法行动；无论是哪一种，当下的选择都更容易受情绪和风险感影响。等事情缓和以后，你往往能重新理解发生了什么，只是关键决定有时已经在压力最大的时候作出。</p></div>
+          </div>
+        </article>
+
+        <article class="dimension-card">
+          <div class="dimension-head"><span class="dimension-index">02</span><div class="dimension-title"><strong>事业方向</strong><span>58分</span></div><span class="band mid">尚不稳定</span></div>
+          <div class="dimension-body">
+            <div class="dimension-block"><h4>维度含义</h4><p>衡量的是：你是否清楚为何做、想创造什么，并能用愿景、使命和阶段目标判断什么值得投入。</p></div>
+            <div class="dimension-block"><h4>高分与低分特征</h4><ul class="dimension-traits"><li><strong>高分：</strong>能以热情、愿景、使命和雄心指导取舍。</li><li><strong>低分：</strong>更容易被收入、风口、竞争和他人意见带着走。</li></ul></div>
+            <div class="dimension-block"><h4>你的结果</h4><p>你的得分落在“尚不稳定”区间。你对自己想做的事有了一些想法，也能在某些时刻说出它为什么重要。只是这份方向还没有稳定地进入日常选择：市场出现变化、收入承受压力，或新的机会看起来很诱人时，你仍可能重新摇摆。愿景和阶段目标之间也还没有完全连起来。因此，你有时能坚定推进，有时又需要重新确认自己究竟要走向哪里。</p></div>
+          </div>
+        </article>
+
+        <article class="dimension-card">
+          <div class="dimension-head"><span class="dimension-index">03</span><div class="dimension-title"><strong>客户价值</strong><span>71分</span></div><span class="band good">基本成型</span></div>
+          <div class="dimension-body">
+            <div class="dimension-block"><h4>维度含义</h4><p>衡量的是：你能否走进客户的处境，理解他们真正想解决什么，并让这份理解改变你的产品和选择。</p></div>
+            <div class="dimension-block"><h4>高分与低分特征</h4><ul class="dimension-traits"><li><strong>高分：</strong>能保留自己的专业，也愿意让客户的真实感受修正它。</li><li><strong>低分：</strong>更容易从自己的热情和能力出发，把“我认为有用”当成“客户确实需要”。</li></ul></div>
+            <div class="dimension-block"><h4>你的结果</h4><p>你的得分落在“基本成型”区间。你通常会先了解客户正在经历什么，再考虑自己的专业能提供什么。客户的使用感受、犹豫和拒绝，都能帮助你修正原来的设想。面对熟悉的客户，这种理解已经相对稳定；遇到新的群体，或自己特别看重的产品时，你偶尔仍会用过去经验替对方作答。整体来看，你已经能让客户的现实进入产品选择，让自己的专业落到对方真正用得上的地方。</p></div>
+          </div>
+        </article>
+
+        <article class="dimension-card">
+          <div class="dimension-head"><span class="dimension-index">04</span><div class="dimension-title"><strong>资源合作</strong><span>62分</span></div><span class="band mid">尚不稳定</span></div>
+          <div class="dimension-body">
+            <div class="dimension-block"><h4>维度含义</h4><p>衡量的是：当事业需要别人参与时，你能否承认自己的需要，也看见对方的需要，在信任、边界和共同利益中建立合作。</p></div>
+            <div class="dimension-block"><h4>高分与低分特征</h4><ul class="dimension-traits"><li><strong>高分：</strong>既能主动请求支持，也能理解对方为什么愿意加入。</li><li><strong>低分：</strong>更容易独自承担，或急于获得资源，却难以建立彼此都愿意投入的关系。</li></ul></div>
+            <div class="dimension-block"><h4>你的结果</h4><p>你的得分落在“尚不稳定”区间。你并不排斥合作，在熟悉或信任的人面前，也能坦然表达需要、商量分工。但一旦涉及利益、控制权或结果压力，你有时会退回熟悉的方式：自己多扛一点，避免依赖；或者为了促成合作先答应下来，再慢慢处理分歧。这样的关系往往需要你持续维系。你已经能够与人一起做事，只是还不能每次都同时照顾自己的需要、对方的需要和合作边界。</p></div>
+          </div>
+        </article>
+
+        <article class="dimension-card">
+          <div class="dimension-head"><span class="dimension-index">05</span><div class="dimension-title"><strong>转念能力</strong><span>85分</span></div><span class="band high">显著优势</span></div>
+          <div class="dimension-body">
+            <div class="dimension-block"><h4>维度含义</h4><p>衡量的是：现实与预期不符时，你能否区分事实与解释，并根据新信息调整认识和做法。</p></div>
+            <div class="dimension-block"><h4>高分与低分特征</h4><ul class="dimension-traits"><li><strong>高分：</strong>更容易把失败看作反馈。</li><li><strong>低分：</strong>容易把一时结果变成固定结论，被“做不到、不可能、不值得”等限制性信念困住。</li></ul></div>
+            <div class="dimension-block"><h4>你的结果</h4><p>你的得分落在“显著优势”区间。现实偏离预期时，你很少急着下结论。你会区分发生的事实、自己赋予它的意义，还有哪些解释需要验证。失败和偏差能够提供信息，帮助你修正假设、调整策略，同时保留重要方向。你也能承认风险和损失，不需要用积极说法覆盖困难。这使你在变化中拥有较多选择，很少被一种固有说法长期困住。</p></div>
+          </div>
+        </article>
+
+        <article class="dimension-card">
+          <div class="dimension-head"><span class="dimension-index">06</span><div class="dimension-title"><strong>落地闭环</strong><span>70分</span></div><span class="band good">基本成型</span></div>
+          <div class="dimension-body">
+            <div class="dimension-block"><h4>维度含义</h4><p>衡量的是：你能否把想法变成计划和行动，通过结果获得反馈，再复盘、调整并继续推进。</p></div>
+            <div class="dimension-block"><h4>高分与低分特征</h4><ul class="dimension-traits"><li><strong>高分：</strong>能在梦想家、现实主义者和批评家三种视角间切换。</li><li><strong>低分：</strong>容易停在设想中，或行动很多却缺少检验和复盘。</li></ul></div>
+            <div class="dimension-block"><h4>你的结果</h4><p>你的得分落在“基本成型”区间。面对项目，你能够把目标拆成步骤，确定负责人和时间，并根据执行结果作出调整。熟悉业务通常能按计划完成，行动也能为下一步提供信息。进入高度陌生、结果不确定的项目时，你可能在完善方案和及时试验之间犹豫，复盘也偶尔会被任务挤掉。你已经能够让想法接受现实检验，并把项目推进到明确的结果。</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="m03">
+      <div class="section-number">03</div>
+      <h2>你最强的卓越元素</h2>
+      <div class="feature-panel"><span class="mini-label">你的核心优势</span><strong>转念能力｜当结果不符合预期时，能够重新理解问题，而不是困在原来的解释里。</strong></div>
+      <p>项目受挫、客户拒绝或合作出现变化时，你当然也会失望。不过，你较少把一次失败直接理解成“我不行”或“这条路完全错了”。等情绪稍微沉淀，你会检查原来的假设：是不是看错了客户，忽略了重要信息，或者仍在用过去的方法处理已经变化的问题。这种能力让你保留经验，同时放下不再适用的答案。</p>
+      <p>因此，转念为事业带来的不只是乐观，而是学习速度。当原来的决定受到挑战时，你能够较快寻找新的解释和做法；面对不确定性，你也更容易从挫折中发现下一次可以验证的方向。在市场变化、产品调整和关系冲突中，这会明显减少固守和内耗。</p>
+      <p>不过，转念并不是越快越好。如果过度使用这项优势，你可能很快为失败找到一个积极解释，却没有充分面对失望，也没有追查问题到底发生在哪里；或者每次遇到阻力都换一种说法，使原本需要坚持验证的事情失去连续性。</p>
+      <p>罗伯特·迪尔茨所说的重塑，不是把坏结果解释成好结果，而是改变看问题的框架，从而发现新的选择。下一阶段，你需要让新的理解回到事实中：它解释了什么，又准备怎样验证？当转念既改变视角，也带来新的行动，它才会持续转化为经营能力。</p>
+    </section>
+
+    <section class="section" id="m04">
+      <div class="section-number">04</div>
+      <h2>当前关键商业瓶颈</h2>
+      <div class="feature-panel rose"><span class="mini-label">当前关键瓶颈</span><strong>稳定状态｜压力升高时，这一环会率先收紧，并限制其他能力的使用。</strong></div>
+      <p>你可能已经具备方向感、客户意识或行动能力，但当收入、安全感或自我证明受到影响时，这些能力很难继续保持原来的水平。</p>
+      <p>这个卡点最容易出现在结果不确定、重要关系发生冲突，或者几件关键事情同时出问题的时候。焦虑、防御和急迫感会迅速占据注意力，你可能急着作出决定，也可能反复确认、迟迟无法行动。身处其中时，你容易把困难理解为事情太多、变化太快，或者别人没有及时提供支持，却较少意识到自己的判断空间已经明显缩小。</p>
+      <p>这一环会影响其他商业智慧的使用。状态失稳时，长期方向容易让位于眼前风险，客户反馈容易被理解成否定，合作中的分歧也更容易变成关系威胁。表面上看，是多个问题同时出现；更深一层，是你暂时失去了处理这些问题所需要的清醒和选择。</p>
+      <p>稳定状态值得优先处理，因为它决定你能否在关键时刻调用已经具备的能力。问题不会因为状态改善而自动消失，但你会重新获得理解信息、判断轻重和作出选择的空间。事业不要求你永远冷静。真正重要的，是压力出现时，你仍然知道自己正在做什么。</p>
+    </section>
+
+    <section class="section" id="m05">
+      <div class="section-number">05</div>
+      <h2>为什么这个问题反复出现</h2>
+      <div class="sfm" aria-label="SFM层次分析">
+        <div class="sfm-row"><span>行为层</span><strong>加快行动、反复确认，或重新把事情抓回自己手里</strong></div>
+        <div class="sfm-row"><span>信念层</span><strong>“负责”逐渐变成“不能出错”</strong></div>
+        <div class="sfm-row"><span>身份层</span><strong>一次结果开始影响“我是否值得信任”</strong></div>
+      </div>
+      <p>当一件事牵动收入、重要关系或外界评价时，你可能很快进入“必须马上处理”的状态。此时，加快行动、反复确认，或者重新把事情抓回自己手里，都能暂时减少不确定感。也正因为这些做法常常能够换来短期秩序，大脑会把它们记成有效经验；下一次压力出现，熟悉的反应便会再次启动。</p>
+      <p>再往下一层看，你可能很看重负责、可靠，以及不辜负别人的期待。这些原本是支持你走到今天的重要价值。不过，当“负责”逐渐变成“不能出错”，“可靠”变成“必须独自控制局面”，事情带来的压力就会被进一步放大。你面对的不只是一个经营问题，还包括自己是否尽到了责任。</p>
+      <p>如果结果同时牵动了身份认同，压力会更难退去。一次失误可能被理解为“我的能力不够”，别人的质疑也可能让你怀疑自己是否值得信任。于是，外部反馈不再只是帮助你调整的信息，也像是在评价你这个人。为了保护自我认同，你会更急于证明、解释或控制，能够进入思考的信息反而越来越少。</p>
+      <p>按照罗伯特·迪尔茨的SFM六层来看，这里形成了一条从行为、信念到身份的循环。真正的突破口，是把“我愿意负责”与“我必须立刻控制结果”分开，也把一次结果与对自己的整体评价分开。这样，你仍然可以保留责任感，却不必每次都让压力替你决定下一步。</p>
+    </section>
+
+    <section class="section" id="m06">
+      <div class="section-number">06</div>
+      <h2>你的卓越圈资源地图</h2>
+      <div class="circle-map" aria-label="卓越圈五方关系示意图">
+        <div class="orbit"></div>
+        <div class="circle-core">自我<br />与身份</div>
+        <div class="orbit-node node-1">客户<br />与市场</div>
+        <div class="orbit-node node-2">团队成员</div>
+        <div class="orbit-node node-3">投资者与<br />利益相关方</div>
+        <div class="orbit-node node-4">合作伙伴<br />与联盟</div>
+      </div>
+      <p>从你的结果来看，最值得先检查的是“自我与身份”。当压力升高时，你是否仍把自己的状态看作事业的一部分，还是只关注问题有没有立刻解决？如果休息、求助或暂缓决定会让你觉得不够负责，你就容易继续依靠意志维持局面，自己的感受也很难进入经营判断。</p>
+      <p>第二个位置是“团队成员”。创始人的急迫感很容易改变团队的工作方式：信息可能更集中，决定更频繁，成员也会等待你给出确定答案。团队的能力未必不足，只是大家可能还不知道，在局面不清楚时，自己可以怎样提供信息、分担判断并支持你保持清醒。</p>
+      <p>如果事业还涉及投资者或其他利益相关方，也需要检查彼此对风险与阶段结果是否拥有一致理解。只在问题发生后汇报，压力容易全部落回你身上；能够提前说清不确定、底线和需要的支持，外部关系才可能成为稳定资源。</p>
+      <p>这张资源地图提醒你：稳定状态不只发生在个人内部，它也受到关系如何回应压力的影响。真正值得寻找的，是哪些人能够在你急于解决问题时，帮助你补充信息、守住边界，并一起承担不确定。</p>
+    </section>
+
+    <section class="section" id="m07">
+      <div class="section-number">07</div>
+      <h2>你下一阶段的成长重点</h2>
+      <p>结合本次测评，以下三个方向值得你在接下来一段时间里多加留意。它们在你当前的能力结构中处于不同位置，因此需要投入的关注也有所不同。你不必同时改变所有事情，可以先从最常影响经营选择的部分开始，再逐步处理另外两个方向。</p>
+
+      <div class="priority-list">
+        <article class="priority-card">
+          <div class="priority-rank"><span>优先关注</span></div>
+          <div class="priority-content">
+            <h3>稳定状态</h3>
+            <p>当压力升高时，你仍然会想办法处理事情，只是焦虑、急迫或防御也更容易进入选择。此时，问题看起来往往格外紧迫，你可能很快行动，也可能反复思考，却不容易继续接收新的信息。</p>
+            <p>下一次遇到重要结果迟迟不能确定，或者局面突然发生变化，可以先把脑海里的内容分成三类：已经发生的事实、你正在担心的结果，以及眼下真正需要决定的事情。这个区分不会消除压力，却能减少担忧对行动的干扰。尤其面对影响较大的决定，可以先让情绪稍微回落，再确认自己是否遗漏了信息。你要建立的不是永远平静的状态，而是在压力出现时，仍然为下一步保留选择。</p>
+          </div>
+        </article>
+
+        <article class="priority-card">
+          <div class="priority-rank"><span>接下来关注</span></div>
+          <div class="priority-content">
+            <h3>事业方向</h3>
+            <p>你对事业要往哪里走已经有了一些想法，不过，长期方向与眼前目标之间还需要连接得更清楚。有时你认同一个方向，却仍会被短期项目牵走；有时阶段目标完成了，又不确定它为长期发展积累了什么。</p>
+            <p>下一步可以把长期方向翻译成一项阶段选择：未来三个月最需要验证什么、最值得建立什么、哪些结果只能带来短期收益。这样，每个项目都不只是一次独立机会，还能被放回更长的事业脉络中判断。方向不必排除调整，但每次调整都应有新的事实依据，而不是随着外部声音频繁改变。</p>
+          </div>
+        </article>
+
+        <article class="priority-card">
+          <div class="priority-rank"><span>持续改善</span></div>
+          <div class="priority-content">
+            <h3>资源合作</h3>
+            <p>你已经能够建立并维持合作，下一步可以关注合作是否仍然为双方创造新的价值。有些关系在早期非常有效，随着事业变化，原来的分工和回报却可能不再完全适用。如果只依靠过去的信任继续推进，未说出口的期待会逐渐增加。</p>
+            <p>可以定期与重要伙伴回顾：目前各自最关心什么，合作带来了什么，哪些投入没有得到充分使用，下一阶段是否需要调整角色或目标。成熟的合作既包含共同利益，也允许彼此保留差异。持续更新参与价值，能够让关系从一次次项目协作，逐渐发展为经得住变化的长期联盟。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="synthesis">
+        <h3>把三个方向放在一起看</h3>
+        <p>你的三个成长重点中，有两项发生在内在游戏，一项落在外在经营。这意味着，当前值得关注的不只有具体做法，也包括这些做法背后的状态、方向或理解方式。内在调整能够帮助你重新获得选择，外在练习则会让新的理解接受实际检验。两部分同时推进，改变才不容易停留在想法里，也不会只靠增加任务来维持。</p>
+      </div>
+
+      <div class="course">
+        <span class="course-kicker">进一步学习</span>
+        <h3>《卓越元素解码：新一代企业家》</h3>
+        <p>这三个方向可以分别练习，不过，真实的经营问题很少只发生在一个层面。一个人怎样面对压力、理解自己、与他人合作并把想法付诸行动，往往会在同一件事情中交织出现。罗伯特·迪尔茨的工作坊，提供的正是一套把内在游戏与外在经营放在一起学习的方法。结合你的测评结果，你可以重点关注以下内容：</p>
+        <ul>
+          <li>通过COACH状态的练习，识别自己在压力中的反应，恢复临在、开放与觉察，为重要选择保留更充分的思考空间。</li>
+          <li>通过热情、愿景、使命、雄心与角色的梳理，重新确认事业为何值得投入，并把长期方向转化为关键时刻可以使用的选择依据。</li>
+          <li>通过卓越圈与集体智慧的学习，看清不同关系的参与价值，在共同利益、角色边界和彼此需要之间建立更成熟的合作。</li>
+        </ul>
+        <p>如果你希望处理的不只是眼前的一次问题，而是逐渐形成一套能够反复使用的经营方式，这场工作坊可以帮助你把报告中的发现带入更具体的体验、练习和行动。你也会在学习过程中继续看见：哪些卓越元素已经在支持事业，哪些部分仍有机会被重新唤醒和整合。</p>
+      </div>
+    </section>
+
+    <footer class="endmark">商业成事基因测评 · 报告结束</footer>
+  </main>
+
+  <script>
+    const dimensions = [
+      { name: '稳定状态', score: 48, band: '明显受限', color: '#a66050' },
+      { name: '事业方向', score: 58, band: '尚不稳定', color: '#9a7537' },
+      { name: '客户价值', score: 71, band: '基本成型', color: '#4f7b67' },
+      { name: '资源合作', score: 62, band: '尚不稳定', color: '#9a7537' },
+      { name: '转念能力', score: 85, band: '显著优势', color: '#285e50' },
+      { name: '落地闭环', score: 70, band: '基本成型', color: '#4f7b67' }
+    ];
+
+    function point(cx, cy, radius, angle) {
+      return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    }
+
+    function polygonPoints(values, maxRadius, cx = 200, cy = 202) {
+      return values.map((value, i) => {
+        const angle = -Math.PI / 2 + i * Math.PI * 2 / values.length;
+        const [x, y] = point(cx, cy, maxRadius * value, angle);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+    }
+
+    const radar = document.getElementById('radar');
+    const ns = 'http://www.w3.org/2000/svg';
+    const bandLayers = [
+      { value: 100, className: 'radar-band-4' },
+      { value: 84, className: 'radar-band-3' },
+      { value: 70, className: 'radar-band-2' },
+      { value: 50, className: 'radar-band-1' }
+    ];
+
+    bandLayers.forEach(layer => {
+      const poly = document.createElementNS(ns, 'polygon');
+      poly.setAttribute('points', polygonPoints(Array(6).fill(layer.value / 100), 126));
+      poly.setAttribute('class', layer.className);
+      radar.appendChild(poly);
+    });
+
+    [20, 50, 70, 84, 100].forEach(level => {
+      const poly = document.createElementNS(ns, 'polygon');
+      poly.setAttribute('points', polygonPoints(Array(6).fill(level / 100), 126));
+      poly.setAttribute('class', level === 20 ? 'radar-grid' : 'radar-threshold');
+      radar.appendChild(poly);
+    });
+
+    dimensions.forEach((d, i) => {
+      const angle = -Math.PI / 2 + i * Math.PI * 2 / dimensions.length;
+      const [x, y] = point(200, 202, 126, angle);
+      const axis = document.createElementNS(ns, 'line');
+      axis.setAttribute('x1', 200); axis.setAttribute('y1', 202);
+      axis.setAttribute('x2', x); axis.setAttribute('y2', y);
+      axis.setAttribute('class', 'radar-axis');
+      radar.appendChild(axis);
+
+      const [lx, ly] = point(200, 202, 158, angle);
+      const label = document.createElementNS(ns, 'text');
+      label.setAttribute('x', lx); label.setAttribute('y', ly - 2);
+      label.setAttribute('text-anchor', 'middle');
+      label.setAttribute('class', 'radar-label');
+      label.textContent = d.name;
+      radar.appendChild(label);
+
+      const result = document.createElementNS(ns, 'text');
+      result.setAttribute('x', lx); result.setAttribute('y', ly + 13);
+      result.setAttribute('text-anchor', 'middle');
+      result.setAttribute('class', 'radar-result');
+      result.setAttribute('fill', d.color);
+      result.textContent = `${d.score}分 · ${d.band}`;
+      radar.appendChild(result);
+    });
+
+    const shape = document.createElementNS(ns, 'polygon');
+    shape.setAttribute('points', polygonPoints(dimensions.map(d => d.score / 100), 126));
+    shape.setAttribute('class', 'radar-shape');
+    radar.appendChild(shape);
+
+    dimensions.forEach((d, i) => {
+      const angle = -Math.PI / 2 + i * Math.PI * 2 / dimensions.length;
+      const [x, y] = point(200, 202, 126 * d.score / 100, angle);
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('r', 5);
+      dot.setAttribute('class', 'radar-dot');
+      radar.appendChild(dot);
+    });
+
+    const progress = document.getElementById('progress');
+    const sections = [...document.querySelectorAll('.section')];
+    const navLinks = [...document.querySelectorAll('.side-nav a')];
+
+    function updateScrollState() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${max > 0 ? window.scrollY / max * 100 : 0}%`;
+      let current = sections[0]?.id;
+      sections.forEach(section => {
+        if (section.getBoundingClientRect().top <= window.innerHeight * .35) current = section.id;
+      });
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+    }
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    updateScrollState();
+  </script>
+</body>
+</html>
